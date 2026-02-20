@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Ang Zhao Zhi Jerome_2404094A_DVE A2</title>
+    <meta charset="utf-8">
+    <meta name="description" content="&lt;model-viewer&gt; template">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link type="text/css" href="./styles.css" rel="stylesheet"/>
+
+
+ <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: #f2f2f2;
+      font-family: sans-serif;
+    }
+
+    /* MODEL */
+    model-viewer {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      z-index: 1;
+      background: transparent;
+    }
+
+    /* RED WAVE BACKGROUND */
+    .wave-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55vh;
+      z-index: 0;
+    }
+
+    .wave-background svg {
+      width: 100%;
+      height:100%;
+      display: block;
+    }
+
+    /* TOP LEFT LOGO */
+    .top-logo {
+      position: absolute;
+      top: -50px;
+      left: 50px;
+      height: 250px;
+      width: auto;
+      z-index: 9999;
+    }
+
+    /* BUTTON PANEL */
+    .control-panel {
+      position: absolute;
+      bottom: 50px;
+      right: 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 2;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button {
+      padding: 8px 12px;
+      border-radius: 80px;
+      border: 1px solid #ccc;
+      background: white;
+      cursor: pointer;
+
+
+      font-family: 'Nunito', sans-serif;
+      font-weight: 500;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+    }
+
+    button:hover {
+      background: #f0f0f0;
+    }
+
+.animation-row {
+  align-items: flex-start;
+}
+
+.animation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 10px;
+}
+
+.animation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 10px;
+}
+
+/* ADD FONT STYLING HERE */
+.Hotspot {
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.HotspotAnnotation {
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #222;
+}
+
+
+.heading {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: #222;
+  white-space: nowrap; 
+}
+
+/* Flex container for heading + buttons */
+.heading-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px; 
+}
+
+  </style>
+
+  </head>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+
+
+  <body>
+
+  <div class="wave-background">
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path fill="#ffffff"
+        d="M0,96L60,101.3C120,107,240,117,360,144C480,171,600,213,720,229.3C840,245,960,235,1080,213.3C1200,192,1320,160,1380,144L1440,128L1440,0L0,0Z">
+      </path>
+    </svg>
+  </div>
+
+  <img src="Pigeon.png" class="top-logo" alt="Pigeon Logo">
+
+
+
+  </head>
+  <body>
+    <!-- <model-viewer> HTML element -->
+    <model-viewer src="Animations Done (1).glb" ar ar-modes="scene-viewer webxr quick-look" camera-controls tone-mapping="neutral" poster="poster.png" shadow-intensity="1" camera-orbit="49.73deg 78.3deg 9.789m" field-of-view="30deg" auto-rotate id="gear">
+
+      <button class="Hotspot" slot="hotspot-1" data-surface="26 0 1393 1372 1394 0.305 0.300 0.395" data-visibility-attribute="visible" 
+onMouseOver="addhotspot1()"onMouseOut="removehotspot1()">1
+          <div class="HotspotAnnotation" id="hotspot1" style="visibility:hidden">Detachable walking stick</div>
+      </button>
+
+
+<button class="Hotspot" slot="hotspot-2" data-surface="18 0 5691 5551 5693 0.365 0.230 0.405" data-visibility-attribute="visible" 
+onMouseOver="addhotspot2()"onMouseOut="removehotspot2()">2
+          <div class="HotspotAnnotation" id="hotspot2" style="visibility:hidden">Buttons</div>
+      </button>
+
+
+<button class="Hotspot" slot="hotspot-3" data-surface="1 0 547 549 700 0.417 0.254 0.330" data-visibility-attribute="visible" 
+onMouseOver="addhotspot3()"onMouseOut="removehotspot3()">4
+          <div class="HotspotAnnotation" id="hotspot3" style="visibility:hidden">Dust bin</div>
+      </button>
+
+
+<button class="Hotspot" slot="hotspot-4" data-surface="10 0 155 188 206 0.008 0.096 0.895" data-visibility-attribute="visible" 
+onMouseOver="addhotspot4()"onMouseOut="removehotspot4()">3
+          <div class="HotspotAnnotation" id="hotspot4" style="visibility:hidden">Screen</div>
+      </button>
+
+
+      <div class="progress-bar hide" slot="progress-bar">
+          <div class="update-bar"></div>
+      </div>
+      <button slot="ar-button" id="ar-button">
+          View in your space
+      </button>
+      <div id="ar-prompt">
+          <img src="ar_hand_prompt.png">
+      </div>
+
+<div class="control-panel">
+
+  <div class="control-row animation-row">
+    <span class="heading">Animations:</span>
+
+    <div class="animation-grid">
+      <button onclick="Btn01()">Walking stick</button>
+      <button onclick="Btn02()">Moving</button>
+      <button onclick="Btn03()">Going up</button>
+      <button onclick="Btn04()">Dust bin</button>
+      <button onclick="PauseAnim()" class="pause-btn">Pause/Resume</button>
+    </div>
+
+  </div>
+
+</div>
+
+
+<div style="position:absolute; bottom:215px; right:50px">
+           <span class="heading">Positions:</span>
+           <button onClick="setOrbit('143.9deg 100.9deg 9.651m')">Side</button>
+           <button onClick="setOrbit('236.9deg 29.83deg 9.651m')">Top</button>
+           <button onClick="setOrbit('148.9deg 142.9deg 9.651m')">Bottom</button>
+           </div>
+</div>
+
+
+<div style="position:absolute; bottom:280px; right:50px">
+      <span class="heading">Variants:</span>
+      <button onClick="VBtn01()">Original</button>
+      <button onClick="VBtn02()">Wood</button>
+      <button onClick="VBtn03()">Marble</button>
+      </div>
+</div>
+
+
+    </model-viewer>  
+
+<script>
+
+function addhotspot1(){
+    document.getElementById("hotspot1").style.visibility="visible";
+}
+
+function removehotspot1(){
+    document.getElementById("hotspot1").style.visibility="hidden";
+}
+
+function addhotspot2(){
+    document.getElementById("hotspot2").style.visibility="visible";
+}
+
+function removehotspot2(){
+    document.getElementById("hotspot2").style.visibility="hidden";
+}
+
+function addhotspot3(){
+    document.getElementById("hotspot3").style.visibility="visible";
+}
+
+function removehotspot3(){
+    document.getElementById("hotspot3").style.visibility="hidden";
+}
+
+function addhotspot4(){
+    document.getElementById("hotspot4").style.visibility="visible";
+}
+
+function removehotspot4(){
+    document.getElementById("hotspot4").style.visibility="hidden";
+}
+
+
+           function setOrbit(orbit) {
+               document.getElementById('gear').cameraOrbit = orbit;
+
+           }
+
+        function VBtn01(){
+
+                   document.getElementById('gear').variantName = "Original";
+
+        }
+        function VBtn02(){
+
+                   document.getElementById('gear').variantName = "Wood";
+
+        }
+        function VBtn03(){
+
+                   document.getElementById('gear').variantName = "Marble";
+
+        }
+</script>
+
+
+
+</script>
+
+    <script src="script.js"></script>
+    <!-- Loads <model-viewer> for browsers: -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<script>
+// javascript that is call "Btn01()"and "Btn02()" that finds the html element ID call "gear" and play and loop the element with specific "animationName"
+
+
+          function Btn01() {
+                           document.getElementById('gear').pause();
+                           document.getElementById('gear').animationName = "ArmatureAction.001";
+                           document.getElementById('gear').play();
+                           }
+
+         function Btn02() {
+                           document.getElementById('gear').pause();
+                           document.getElementById('gear').animationName = "ArmatureAction.009";
+                           document.getElementById('gear').play();
+                           }
+
+
+         function Btn03() {
+                           document.getElementById('gear').pause();
+                           document.getElementById('gear').animationName = "ArmatureAction.004";
+                           document.getElementById('gear').play();
+                           }
+
+         function Btn04() {
+                           document.getElementById('gear').pause();
+                           document.getElementById('gear').animationName = "ArmatureAction";
+                           document.getElementById('gear').play();
+                           }
+         function PauseAnim() {
+  const viewer = document.getElementById('gear');
+
+  if (viewer.paused) {
+    viewer.play();    // Resume
+  } else {
+    viewer.pause();   // Pause
+  }
+
+}
+</script>
+
+  </body>
+</html>
